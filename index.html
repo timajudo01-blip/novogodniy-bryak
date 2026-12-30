@@ -1,0 +1,157 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Новогодний бряк</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Rubik+Mono+One&family=Rubik:wght@400;700&display=swap');
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font:clamp(16px,1.2vw,28px) Rubik,sans-serif;color:#fff;background:radial-gradient(ellipse at 50% -10%,#5b2a9d,#171452 45%,#080b2b) fixed;text-align:center;padding:40px 12px 20px}
+h1{font:clamp(24px,4vw,64px) 'Rubik Mono One',sans-serif;color:#ffd25a;text-shadow:0 4px 0 #8b3fd1;margin:8px}
+button,input{font:inherit;border-radius:14px;border:2px solid #ffd25a;padding:.6em 1em;margin:5px}
+button{background:#ffd25a;color:#1b1147;font-weight:700;cursor:pointer}button:disabled{opacity:.6}input{background:#fff;width:min(100%,320px)}
+.grid{display:grid;grid-template-columns:1fr minmax(220px,28%) ;gap:16px;text-align:center}@media(max-width:800px){.grid{grid-template-columns:1fr}}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:500px){.opts{grid-template-columns:1fr}}
+.opt{background:#2b1f73;color:#fff;border:2px solid #a56bff;border-radius:40px;padding:1em;margin:0}.opt.sel{background:#8b3fd1;opacity:1}.opt.ok{background:#14804a;border-color:#ffd25a;opacity:1;animation:pop .6s}.opt.no{background:#8c2346}
+li{display:flex;justify-content:space-between;gap:8px;padding:6px;border-bottom:1px solid #ffffff22}ol{padding:0;list-style:none}li button{padding:0 8px;margin:0}
+.say{background:#fff;color:#1b1147;border-radius:24px;padding:12px 18px;max-width:700px;margin:8px auto}
+.timer{font:2.5em 'Rubik Mono One';color:#ffd25a}
+#v{width:min(260px,60vw)}#v *{transform-box:fill-box;transform-origin:center}
+.head{animation:sway 4s ease-in-out infinite}.arm{transform-origin:top!important;transition:.5s}.eye{animation:blink 4s infinite}
+.talk .mouth{animation:talk .25s infinite alternate}
+.joy .l,.laugh .l,.joy .r{rotate:140deg}.joy .r{rotate:-140deg}.laugh .head{animation:sway .35s infinite}.laugh .l{rotate:30deg}
+.wow .brow{translate:0 -9px}.wow .mouth{scale:1 1.8}.sad .brow{translate:0 5px}.sad .head{rotate:8deg;animation:none}
+.smile,.frown{opacity:0}.joy .smile,.laugh .smile,.sad .frown{opacity:1}.joy .mouth,.laugh .mouth,.sad .mouth{opacity:0}.talk .mouth{opacity:1}.talk .smile,.talk .frown{opacity:0}
+.garland{position:fixed;top:0;left:0;right:0;height:22px;border-top:2px solid #356;background:radial-gradient(circle at 50% 60%,#ffd25a 7px,#0000 9px) 0 0/90px 22px,radial-gradient(circle,#ff5b8a 7px,#0000 9px) 30px 0/90px 22px,radial-gradient(circle,#5be0ff 7px,#0000 9px) 60px 0/90px 22px;animation:glow 1s infinite alternate}
+.snow{position:fixed;top:-20px;pointer-events:none;animation:fall linear infinite;opacity:.6}
+@keyframes fall{to{translate:30px 105vh}}@keyframes talk{from{scale:1 .3}to{scale:1 1.5}}@keyframes sway{50%{rotate:4deg}}@keyframes blink{96%{scale:1 1}98%{scale:1 .1}}@keyframes glow{to{filter:brightness(.5)}}@keyframes pop{50%{scale:1.07}}
+.opt:nth-child(1){background:linear-gradient(160deg,#d93a55,#7d1735)}.opt:nth-child(2){background:linear-gradient(160deg,#3566d6,#182d7a)}.opt:nth-child(3){background:linear-gradient(160deg,#1f9a63,#0d4d36)}.opt:nth-child(4){background:linear-gradient(160deg,#8b3fd1,#41186e)}
+.opt{box-shadow:0 6px 0 #0006,0 10px 24px #0005;transition:transform .15s}.opt:active{transform:translateY(5px)}.opt.sel{outline:5px solid #fff;animation:pop .4s}.opt.ok{background:#14a05a;box-shadow:0 0 35px #5dffab}.opt.no{filter:grayscale(.7)}
+button:not(.opt){background:linear-gradient(#ffe08a,#f0a92e);box-shadow:0 4px 0 #8a5a10}#content{background:#ffffff12;border-radius:32px;padding:14px;box-shadow:0 0 40px #8b3fd166}
+#v{width:min(380px,60vw,42vh)}.smirk .brow{rotate:-8deg}.smirk .smile{opacity:1;rotate:-12deg}.smirk .mouth{opacity:0}.smirk.talk .mouth{opacity:1}.smirk.talk .smile{opacity:0}
+body::before,body::after{position:fixed;bottom:0;font-size:clamp(40px,7vw,130px);pointer-events:none;z-index:-1}body::before{content:'🎄🎁';left:0}body::after{content:'🍊🎁🎄';right:0}
+#set{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}#set label{display:grid}select{font:inherit;max-width:280px}
+.podium{display:flex;justify-content:center;align-items:end;gap:8px}.podium div{background:linear-gradient(#ffd25a,#a86a14);color:#1b1147;width:30%;border-radius:18px 18px 0 0;padding:10px;font-weight:700;overflow-wrap:anywhere}.podium b{display:block;font-size:2em}.p0{height:200px}.p1{height:160px}.p2{height:135px}
+.conf{position:fixed;top:-20px;width:10px;height:16px;animation:fall 4s linear forwards}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<div class="garland"></div><h1>Новогодний бряк</h1><p id="net" role="status"></p><main id="app"></main>
+<template id="valera"><svg id="v" viewBox="0 0 240 270" role="img" aria-label="Ведущий Валера">
+<g class="arm l"><path d="M70 170 45 240" stroke="#b92d4e" stroke-width="30" stroke-linecap="round"/><circle cx="45" cy="243" r="16" fill="#f2b992"/></g>
+<g class="arm r"><path d="M170 170 195 240" stroke="#b92d4e" stroke-width="30" stroke-linecap="round"/><circle cx="195" cy="243" r="16" fill="#f2b992"/></g>
+<path d="M60 270V180q10-35 60-35t60 35v90" fill="#b92d4e"/><path d="M62 210l15-12 15 12 14-12 14 12 14-12 14 12 15-12 15 12" fill="none" stroke="#fff" stroke-width="6"/><path d="M120 222l-22 30h44zM120 207l-16 24h32z" fill="#1f9a63"/>
+<g class="head"><ellipse cx="120" cy="95" rx="55" ry="62" fill="#f2b992"/><circle cx="64" cy="98" r="11" fill="#f2b992"/><circle cx="176" cy="98" r="11" fill="#f2b992"/>
+<path d="M66 70Q75 15 130 20q40 5 45 50-25-25-55-22T66 70" fill="#6b4226"/>
+<path class="brow" d="M85 70q12-9 24 0M131 70q12-9 24 0" stroke="#4a2c17" stroke-width="6" fill="none"/>
+<circle class="eye" cx="98" cy="87" r="6"/><circle class="eye" cx="142" cy="87" r="6"/>
+<g fill="none" stroke="#333" stroke-width="3"><circle cx="98" cy="87" r="17"/><circle cx="142" cy="87" r="17"/><path d="M115 87h10"/></g>
+<ellipse cx="120" cy="108" rx="14" ry="11" fill="#e8927c"/><path d="M120 118q-20-8-40 10 22 8 40-3 18 11 40 3-20-18-40-10" fill="#6b4226"/>
+<ellipse class="mouth" cx="120" cy="137" rx="14" ry="6" fill="#6a1028"/><path class="smile" d="M100 132q20 30 40 0z" fill="#6a1028"/><path class="frown" d="M104 143q16-16 32 0" stroke="#6a1028" stroke-width="5" fill="none"/></g></svg></template>
+<script>
+const $=s=>document.querySelector(s),app=$('#app'),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const store={get:k=>{try{return JSON.parse(sessionStorage.getItem(k))}catch{return null}},set:(k,v)=>{try{sessionStorage.setItem(k,JSON.stringify(v))}catch{}}};
+for(let i=0;i<40;i++){const f=document.createElement('i');f.className='snow';f.textContent='❄';f.style.cssText=`left:${Math.random()*97}%;animation-duration:${7+Math.random()*10}s;animation-delay:-${Math.random()*15}s`;document.body.append(f)}
+let ws,S,host=store.get('host'),player=store.get('player'),last='',deadline=0,sound=true;
+const tx=m=>ws.readyState===1&&ws.send(JSON.stringify(m));
+function connect(){
+  ws=new WebSocket((location.protocol==='https:'?'wss://':'ws://')+location.host);
+  ws.onopen=()=>{$('#net').textContent='';if(host)tx({type:'rehost',...host});else if(player)tx({type:'join',...player})};
+  ws.onclose=()=>{$('#net').textContent='Связь потеряна, переподключаемся…';setTimeout(connect,1500)};
+  ws.onmessage=e=>{const m=JSON.parse(e.data);
+    if(m.type==='hosted'){host={code:m.code,key:m.key};store.set('host',host)}
+    else if(m.type==='joined'){player={code:m.code,token:m.token};store.set('player',player)}
+    else if(m.type==='state'){S=m;deadline=Date.now()+m.left;host?hostView():playerView()}
+    else{host=player=S=null;store.set('host',null);store.set('player',null);home(m.text)}
+  };
+}
+function home(err=''){
+  const code=new URLSearchParams(location.search).get('room')||'';
+  app.innerHTML=`<p role="alert">${esc(err)}</p><input id="code" inputmode="numeric" maxlength="6" placeholder="Код комнаты" value="${esc(code)}"><br><input id="name" maxlength="16" placeholder="Ваше имя"><br><button id="join">Войти в игру</button>${code?'':'<p>или</p><button id="make">Открыть экран ведущего</button>'}`;
+  $('#join').onclick=()=>tx({type:'join',code:$('#code').value.trim(),name:$('#name').value});
+  if(!code)$('#make').onclick=()=>{say('Здравствуйте, дорогие друзья! С вами Валера. Подключайтесь, пока я не съел весь оливье!');tx({type:'create'})};
+}
+let line='Здравствуйте, дорогие друзья! Подключайтесь, пока я не съел весь оливье!';
+let cfg={voice:'',rate:1,pitch:.9,vol:1,music:.25,fx:.5};
+try{Object.assign(cfg,JSON.parse(localStorage.getItem('audio'))||{})}catch{}
+let ac,step=0,beeped=0;const bags={};
+function pick(a){const k=a[0];if(!bags[k]?.length)bags[k]=[...a].sort(()=>Math.random()-.5);return bags[k].pop()}
+function note(f,d,vol,type='triangle',at=0){if(!ac||!vol)return;const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+at;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)}
+// «Jingle Bells» и «We Wish You a Merry Christmas»: народное достояние, синтезируются в браузере
+const N={c:262,d:294,e:330,f:349,F:370,g:392,a:440,b:494,C:523,D:587,E:659};
+const bells='eee-eee-egcde---fffffeeeeddedg--',merry='d-g-gagFe-e-e-a-abagF-d-d-b-bCbag-e-dde-a-F-g---';
+setInterval(()=>{if(!ac||!host||!S)return;const end=S.phase==='end',m=end?merry:bells,k=m[step++%m.length];
+  const v=cfg.music*(window.speechSynthesis?.speaking?.25:S.phase==='question'?.5:1)*.2;
+  if(k!=='-'){note(N[k]*2,.5,v,'sine');note(N[k],.3,v/2)}},280);
+const sfx=list=>list.forEach((f,i)=>note(f,.3,cfg.fx*.4,'triangle',i*.11));
+document.addEventListener('click',()=>{ac||=new(window.AudioContext||window.webkitAudioContext)();ac.resume()},true);
+const voices=()=>(window.speechSynthesis?.getVoices()||[]).filter(v=>v.lang.startsWith('ru'));
+function bestVoice(){const r=voices(),score=v=>(/dmitr|дмитр|pavel|павел|yuri|юрий/i.test(v.name)?4:0)+(/natural|online|enhanced|premium/i.test(v.name)?2:0);
+  return r.find(v=>v.name===cfg.voice)||r.sort((a,b)=>score(b)-score(a))[0]||null}
+function mood(m){const v=$('#v');if(v){v.classList.remove('joy','wow','sad','laugh','smirk');if(m)v.classList.add(m)}}
+function say(t,emo=''){
+  line=t;const el=$('.say');if(el)el.textContent=t;
+  if(!sound||!window.speechSynthesis)return;
+  speechSynthesis.cancel();const [r,p]={joy:[1.12,1.15],laugh:[1.15,1.2],sad:[.85,.8],smirk:[.92,.85],wow:[1,1.05]}[emo]||[1,1];
+  // по фразе на высказывание: паузы и разная интонация
+  for(const part of t.match(/[^.!?…]+[.!?…]*/g)||[t]){
+    const u=new SpeechSynthesisUtterance(part.trim());u.lang='ru-RU';u.voice=bestVoice();u.volume=cfg.vol;
+    u.rate=cfg.rate*r*(/\?/.test(part)?.95:1);u.pitch=Math.min(2,cfg.pitch*p*(/!/.test(part)?1.08:1));
+    u.onstart=()=>$('#v')?.classList.add('talk');u.onend=u.onerror=()=>{if(!speechSynthesis.pending)$('#v')?.classList.remove('talk')};
+    speechSynthesis.speak(u);
+  }
+}
+const L={
+ none:['Ха-ха-ха! Вот это уверенность в неправильном ответе!','Мимо все! Даже ёлка удивилась.','Не расстраивайтесь. Зато мандарины вы наверняка умеете чистить!','Тишина, как первого января утром.'],
+ all:['Ого! Кто-то сегодня явно готовился!','Браво, все до единого! Я в восторге!','Вы точно не подглядывали в интернет?','Гениально! Снегурочка аплодирует стоя.'],
+ some:['Так, народ, у нас тут интрига!','Кто-то знает, а кто-то красиво угадывает.','Серьёзно выбрали другое? Валера в шоке!','Мнения разделились, как оливье на семейном столе.','Мой свитер и тот ответил бы увереннее. Шучу, шучу!','Кто ошибся, тот сегодня режет салат.'],
+ ask:['Внимание, вопрос!','А ну-ка, шевелим мандаринами!','Следующий! Не зевайте.','Приготовили пальчики?','Слушаем внимательно.'],
+ hi:['Добро пожаловать!','Проходите, оливье налево!','Нашего полку прибыло!','О, свежие умы!']};
+function comment(){
+  const top=S.players[0],right=S.players.filter(p=>p.gain).length,n=S.players.length;
+  if(S.phase==='question'){mood('wow');sfx([523,784]);return[`${S.num===S.total-5?'Начинается финал, очки утраиваются! ':pick(L.ask)} ${S.q.text}`,'wow']}
+  if(S.phase==='reveal'){
+    const e=right===0?'laugh':right===n?'joy':right<n/2?'smirk':'joy';mood(e);sfx(right?[523,659,784,1047]:[300,220,150]);
+    return[`Правильный ответ: ${S.q.options[S.q.correct]}. ${S.q.note} ${pick(right===0?L.none:right===n?L.all:L.some)}`+(S.fastest&&n>1?` Быстрее всех: ${S.fastest}!`:'')+(S.num%10===0&&top?` Пока впереди ${top.name}, очков: ${top.score}.`:''),e]
+  }
+  if(S.phase==='end'){mood('joy');sfx([523,659,784,1047,784,1047]);confetti();return[top?`А вот и наш чемпион новогоднего интеллекта: ${S.players.filter(p=>p.score===top.score).map(p=>p.name).join(' и ')}! Поздравляю! С Новым годом!`:'С Новым годом!','joy']}
+  mood('');return[n?`Уже игроков: ${n}. ${pick(L.hi)}`:line,'joy'];
+}
+function confetti(){for(let i=0;i<120;i++){const c=document.createElement('i');c.className='conf';c.style.cssText=`left:${Math.random()*98}%;background:hsl(${Math.random()*360} 90% 60%);animation-delay:${Math.random()*3}s`;document.body.append(c);setTimeout(()=>c.remove(),8000)}}
+const podium=()=>`<div class="podium">${[1,0,2].map(i=>S.players[i]?`<div class="p${i}"><b>${['🥇','🥈','🥉'][i]}</b>${esc(S.players[i].name)}<br>${S.players[i].score}</div>`:'').join('')}</div>`;
+function panel(){
+  const sel=(k,t,o,cur)=>`<label>${t}<select data-cfg="${k}">${o.map(([v,n])=>`<option value="${esc(v)}" ${v==cur?'selected':''}>${esc(n)}</option>`).join('')}</select></label>`;
+  const range=(k,t,min,max)=>`<label>${t}<input type="range" data-a-cfg="${k}" min="${min}" max="${max}" step="0.05" value="${cfg[k]}"></label>`;
+  $('#set').innerHTML=sel('count','Вопросов',[[20,'20 (≈20 мин)'],[40,'40 (до 40 мин)'],[70,'все 66 (≈55 мин)']],S.cfg.count)+sel('mult','Время на ответ',[[.7,'короче'],[1,'обычное'],[1.5,'дольше'],[2,'вдвое']],S.cfg.mult)+sel('pause','Пауза',[[8000,'8 с'],[15000,'15 с'],[25000,'25 с'],[45000,'45 с']],S.cfg.pause)+sel('voice',voices().length?'Голос':'Русский голос не найден',voices().map(v=>[v.name,v.name]),bestVoice()?.name)+range('rate','Скорость речи',.6,1.5)+range('pitch','Высота',.5,1.5)+range('vol','Громкость голоса',0,1)+range('music','Музыка',0,1)+range('fx','Эффекты',0,1)+'<button data-a="test">Проверить голос</button>';
+}
+document.addEventListener('input',e=>{const d=e.target.dataset,k=d.aCfg||d.cfg;if(!k)return;
+  if(['count','mult','pause'].includes(k))return tx({type:'config',[k]:+e.target.value});
+  cfg[k]=k==='voice'?e.target.value:+e.target.value;try{localStorage.setItem('audio',JSON.stringify(cfg))}catch{}});
+const board=(kick)=>`<ol>${S.players.map((p,i)=>`<li><span>${i+1}. ${esc(p.name)} ${p.online?'':'(нет связи)'} ${p.answered&&S.phase==='question'?'✔':''}</span><span>${p.score}${p.gain?' +'+p.gain:''} ${kick?`<button data-kick="${p.id}" title="Отключить">✕</button>`:''}</span></li>`).join('')}</ol>`;
+function options(play){
+  const q=S.q;return `<div class="opts">${q.options.map((o,i)=>`<button class="opt ${S.me?.choice===i?'sel':''} ${q.correct===i?'ok':q.correct!=null&&S.me?.choice===i?'no':''}" data-i="${i}" ${!play||S.me.choice!=null||S.paused||S.phase!=='question'?'disabled':''}>${'АБВГ'[i]}. ${esc(o)}</button>`).join('')}</div>`;
+}
+const head=()=>`<p>${S.q.round}. ${S.q.category}. Вопрос ${S.num} из ${S.total}, за верный ответ ${S.q.points}</p><div class="timer"></div><h2>${esc(S.q.text)}</h2>`;
+function hostView(){
+  if(!$('#stage'))app.innerHTML=`<div class="grid"><section id="stage"><div id="char"></div><div class="say"></div><div id="content"></div><div id="ctl"></div><details><summary>⚙ Настройки игры и звука</summary><div id="set"></div></details></section><aside id="side"></aside></div>`,$('#char').append($('#valera').content.cloneNode(true));
+  const p=S.phase;
+  $('#content').innerHTML=p==='lobby'?`<img src="${S.qr}" alt="QR для входа" width="240"><h2>Код: ${S.code}</h2><p>${esc(S.link)}</p>`:p==='end'?'<h2>Награждение</h2>'+podium():head()+options(false)+(p==='reveal'?`<p>Ответы: ${S.q.counts.map((c,i)=>'АБВГ'[i]+' '+c).join(', ')}. ${S.fastest?'Быстрее всех: '+esc(S.fastest):''}</p>`:'');
+  if(!$('#set').contains(document.activeElement))panel();
+  const b=(a,t,off)=>`<button data-a="${a}" ${off?'disabled':''}>${t}</button>`;
+  $('#ctl').innerHTML=(p==='lobby'?b('start','Начать игру',!S.players.length):p==='end'?b('restart','Играть ещё раз'):(p==='question'?b('skip','Показать ответ')+b('repeat','Повторить вопрос'):b('next','Дальше'))+b('pause',S.paused?'Продолжить':'Пауза')+b('end','Завершить игру'))+b('sound',sound?'Выключить голос':'Включить голос');
+  $('#side').innerHTML=`<h2>Очки</h2><p>Комната ${S.code}</p>${board(true)}`;
+  const key=p+S.num+(p==='lobby'?S.players.length:'');
+  if(key!==last){last=key;say(...comment())}else $('.say').textContent=line;
+  tick();
+}
+function playerView(){
+  const me=S.me,p=S.phase,mine=S.players.find(x=>x.id===me.id);
+  app.innerHTML=`<p>Ведущий Валера</p><h2>${esc(mine.name)}: ${me.score} очков, место ${me.place}</h2>`+(p==='lobby'?'<p>Вы в игре! Ждём, когда ведущий начнёт.</p>':p==='end'?`<h2>Ваше место: ${me.place}</h2>${podium()}${board()}`:head()+options(true)+`<p>${p==='question'?(S.paused?'Пауза':me.choice!=null?'Ответ принят. Ждём остальных.':''):(me.gain?'Верно! +'+me.gain:'Без очков. Ждём следующий вопрос.')}</p>`);
+  tick();
+}
+function tick(){const t=$('.timer');const left=Math.ceil((deadline-Date.now())/1000);if(host&&S.phase==='question'&&!S.paused&&left<=5&&left>=0&&left!==beeped){beeped=left;sfx([left?880:220])}if(t)t.textContent=S.phase!=='question'?'':Math.max(0,Math.ceil((S.paused?S.left:deadline-Date.now())/1000))}
+setInterval(()=>S&&tick(),250);
+app.onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.i)tx({type:'answer',num:S.num,choice:+d.i});
+  if(d.kick&&confirm('Отключить игрока?'))tx({type:'kick',id:d.kick});
+  if(d.a==='test')say('Ха-ха-ха! С Новым годом, друзья! Ну что, начнём?','joy');
+  else if(d.a==='repeat')say(S.q.text,'wow');
+  else if(d.a==='sound'){sound=!sound;speechSynthesis?.cancel();$('#v')?.classList.remove('talk');hostView()}
+  else if(d.a&&(d.a!=='end'||confirm('Завершить игру?')))tx({type:d.a});
+};
+home();connect();
+</script></html>
