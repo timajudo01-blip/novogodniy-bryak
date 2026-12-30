@@ -2,10 +2,25 @@ const http=require('http'),fs=require('fs'),path=require('path'),crypto=require(
 const{WebSocketServer}=require('ws'),QR=require('qrcode');
 const Q=require('./questions');
 const rooms=new Map(),PAUSE=Number(process.env.NEXT_DELAY||25000);
+const PORT=Number(process.env.PORT)||3000;
+// index.html ищем в public/, а если при загрузке на GitHub папка потерялась, то в корне
+const PAGE=[path.join(__dirname,'public','index.html'),path.join(__dirname,'index.html')].find(f=>fs.existsSync(f));
+if(!PAGE)console.error('ОШИБКА: не найден public/index.html — проверьте, что папка public загружена в репозиторий');
 const server=http.createServer((req,res)=>{
-  fs.readFile(path.join(__dirname,'public','index.html'),(e,d)=>{
-    res.writeHead(e?500:200,{'Content-Type':'text/html; charset=utf-8'});res.end(e?'error':d)});
+  const url=req.url.split('?')[0];
+  const out=(code,type,body)=>{res.writeHead(code,{'Content-Type':type+'; charset=utf-8','Cache-Control':'no-cache'});res.end(body)};
+  if(url==='/health')return out(PAGE?200:500,'application/json',JSON.stringify({status:PAGE?'ok':'no index.html',rooms:rooms.size,uptime:Math.round(process.uptime())}));
+  if(url==='/favicon.ico')return out(204,'image/x-icon');
+  if(url!=='/'&&url!=='/index.html')return out(404,'text/plain','Страница не найдена');
+  fs.readFile(PAGE||'',(e,d)=>e?out(500,'text/plain','Не найден public/index.html'):out(200,'text/html',d));
 });
+// публичный адрес для QR: PUBLIC_URL, домен Railway/Render или адрес, с которого открыт экран ведущего
+function publicUrl(req){
+  const d=process.env.PUBLIC_URL||process.env.RAILWAY_PUBLIC_DOMAIN||process.env.RENDER_EXTERNAL_URL;
+  const u=req.headers.origin||d||(req.headers['x-forwarded-proto']||'http')+'://'+req.headers.host;
+  const best=process.env.PUBLIC_URL||(/\/\/(localhost|127\.|0\.0\.0\.0)/.test(u)&&d?d:u);
+  return(/^https?:\/\//.test(best)?best:'https://'+best).replace(/\/+$/,'');
+}
 const wss=new WebSocketServer({server,maxPayload:2048});
 const send=(ws,m)=>ws&&ws.readyState===1&&ws.send(JSON.stringify(m));
 const id=()=>crypto.randomBytes(12).toString('hex');
@@ -57,8 +72,8 @@ wss.on('connection',(ws,req)=>{
     if(m.type==='create'){
       if(rooms.size>=200)return send(ws,{type:'error',text:'Сервер переполнен'});
       let code;do code=String(crypto.randomInt(100000,1000000));while(rooms.has(code));
-      const origin=String(req.headers.origin||'http://'+req.headers.host);
-      const r={code,key:id(),players:new Map(),host:ws,cfg:{count:40,mult:1,pause:PAUSE},link:`${process.env.PUBLIC_URL||process.env.RENDER_EXTERNAL_URL||origin}/?room=${code}`};
+      const origin=publicUrl(req);
+      const r={code,key:id(),players:new Map(),host:ws,cfg:{count:40,mult:1,pause:PAUSE},link:`${origin}/?room=${code}`};
       r.qr=await QR.toDataURL(r.link,{margin:1,width:360});
       reset(r);rooms.set(code,r);ws.room=r;ws.isHost=true;
       send(ws,{type:'hosted',code,key:r.key});return sync(r);
@@ -119,4 +134,6 @@ setInterval(()=>{
   for(const ws of wss.clients){if(!ws.alive){ws.terminate();continue}ws.alive=false;ws.ping()}
   for(const[c,r]of rooms)if(Date.now()-r.used>3*36e5){clearTimeout(r.timer);rooms.delete(c)}
 },25000);
-server.listen(process.env.PORT||3000,()=>console.log('http://localhost:'+(process.env.PORT||3000)));
+server.on('error',e=>{console.error('Не удалось запустить сервер:',e.message);process.exit(1)});
+server.listen(PORT,'0.0.0.0',()=>console.log(`Сервер слушает 0.0.0.0:${PORT}`));
+process.on('SIGTERM',()=>process.exit(0));

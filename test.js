@@ -1,6 +1,6 @@
 // Проверка: ведущий + 2 игрока проходят всю игру (сервер: NEXT_DELAY=20 npm start)
 const W=require('ws'),assert=require('assert'),Q=require('./questions');
-const open=()=>new Promise(r=>{const w=new W('ws://localhost:3000');w.on('open',()=>r(w))});
+const open=()=>new Promise(r=>{const w=new W('ws://localhost:'+(process.env.PORT||3000));w.on('open',()=>r(w))});
 const tx=(w,m)=>w.send(JSON.stringify(m));
 (async()=>{
   const h=await open(),a=await open(),b=await open();let code,joined=0,started=false,answered=0,kicked=false;
